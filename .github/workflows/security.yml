@@ -63,7 +63,3 @@ jobs:
       - run: npm install --legacy-peer-deps
       - name: Audit installed dependencies (high and above)
         run: npm audit --audit-level=high
-        # Report-only for the first rollout: existing Astro 6 advisories are
-        # tracked for a separate dependency-upgrade change; the job stays green
-        # while still surfacing findings in the step log.
-        continue-on-error: true
