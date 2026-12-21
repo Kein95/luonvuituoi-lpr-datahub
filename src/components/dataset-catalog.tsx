@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import type { CollectionEntry } from "astro:content";
 import { cn } from "@/lib/utils";
+import { recordOutboundClick } from "@/lib/tracking";
 
 // Single source of truth: derived from the zod schema in src/content.config.ts
 // so this stays in sync automatically when the schema changes.
@@ -12,6 +13,16 @@ interface Props {
 
 type SortCol = "name" | "country" | "size" | "year" | "chars";
 type SortDir = "asc" | "desc";
+
+/** Parse human-readable dataset sizes (e.g. "300K+", "~11.8K", "2,049") into a comparable number. */
+function parseSize(raw: string | undefined): number {
+  const match = (raw ?? "").replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*([kKmMbB])?/);
+  if (!match) return 0;
+  const value = parseFloat(match[1]);
+  const suffix = (match[2] ?? "").toLowerCase();
+  const multiplier = suffix === "k" ? 1e3 : suffix === "m" ? 1e6 : suffix === "b" ? 1e9 : 1;
+  return value * multiplier;
+}
 
 const accessStyles: Record<string, { label: string; cls: string }> = {
   public: { label: "Public", cls: "bg-[rgb(var(--public))]/10 text-[rgb(var(--public))] border border-[rgb(var(--public))]/20" },
@@ -41,10 +52,11 @@ export default function DatasetCatalog({ datasets }: Props) {
         return true;
       })
       .sort((a, b) => {
-        let va: string | number = a[sortCol] ?? "";
-        let vb: string | number = b[sortCol] ?? "";
-        if (sortCol === "year" || sortCol === "chars") { va = Number(va) || 0; vb = Number(vb) || 0; }
-        else { va = String(va).toLowerCase(); vb = String(vb).toLowerCase(); }
+        let va: string | number;
+        let vb: string | number;
+        if (sortCol === "size") { va = parseSize(a.size); vb = parseSize(b.size); }
+        else if (sortCol === "year" || sortCol === "chars") { va = Number(a[sortCol]) || 0; vb = Number(b[sortCol]) || 0; }
+        else { va = String(a[sortCol] ?? "").toLowerCase(); vb = String(b[sortCol] ?? "").toLowerCase(); }
         if (va < vb) return sortDir === "asc" ? -1 : 1;
         if (va > vb) return sortDir === "asc" ? 1 : -1;
         return 0;
@@ -62,12 +74,7 @@ export default function DatasetCatalog({ datasets }: Props) {
   }
 
   function handleOutboundClick(dataset: Dataset) {
-    try {
-      const clicks = JSON.parse(localStorage.getItem("lpr_clicks") || "[]");
-      clicks.push({ dataset: dataset.name, type: "source", url: dataset.source_url, time: Date.now() });
-      if (clicks.length > 500) clicks.splice(0, clicks.length - 500);
-      localStorage.setItem("lpr_clicks", JSON.stringify(clicks));
-    } catch { /* silent */ }
+    recordOutboundClick(dataset.name, "source", dataset.source_url);
   }
 
   const selectClass = "px-3 py-2 rounded-lg border border-[rgb(var(--card-border))] bg-[rgb(var(--bg))] text-[rgb(var(--fg))] text-sm focus:outline-none focus:ring-2 focus:ring-[rgb(var(--ring))]/40 transition-all cursor-pointer";

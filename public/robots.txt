@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lpr-dataset-hub.vercel.app/sitemap-index.xml
+Sitemap: https://lpr-datahub.luonvuituoi.work/sitemap-index.xml

@@ -1,0 +1,55 @@
+{
+  "dataset_id": "ufpr-alpr",
+  "metric": "recognition_rate",
+  "metric_label": "Recognition Rate (intra-dataset protocol, %)",
+  "results": [
+    {
+      "method": "CNNG",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 96.1,
+      "notes": "Table 5, intra-dataset protocol (UFPR-ALPR test set, n=1,800). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    },
+    {
+      "method": "ViTSTR-Small",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 94.9,
+      "notes": "Table 5, intra-dataset protocol (UFPR-ALPR test set, n=1,800). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    },
+    {
+      "method": "Holistic-CNN",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 94.9,
+      "notes": "Table 5, intra-dataset protocol (UFPR-ALPR test set, n=1,800). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    },
+    {
+      "method": "STAR-Net",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 94.7,
+      "notes": "Table 5, intra-dataset protocol (UFPR-ALPR test set, n=1,800). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    },
+    {
+      "method": "Multi-Task-LR",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 94.6,
+      "notes": "Table 5, intra-dataset protocol (UFPR-ALPR test set, n=1,800). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    },
+    {
+      "method": "ViTSTR-Base",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 94.6,
+      "notes": "Table 5, intra-dataset protocol (UFPR-ALPR test set, n=1,800). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    }
+  ]
+}

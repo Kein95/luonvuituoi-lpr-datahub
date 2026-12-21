@@ -1,0 +1,47 @@
+{
+  "dataset_id": "icpr-2026-lr-lpr",
+  "metric": "recognition_rate",
+  "metric_label": "Recognition Rate (Blind Test Set, exact-match, %)",
+  "results": [
+    {
+      "method": "DLmath",
+      "paper": "ICPR 2026 Competition on Low-Resolution License Plate Recognition",
+      "venue": "ICPR 2026",
+      "year": 2026,
+      "accuracy": 82.13,
+      "notes": "Rank 1 (Blind Test Phase). Source: https://doi.org/10.1007/978-3-032-31936-4_18 (arXiv:2604.22506)"
+    },
+    {
+      "method": "AIO_JiangnamCoffee",
+      "paper": "ICPR 2026 Competition on Low-Resolution License Plate Recognition",
+      "venue": "ICPR 2026",
+      "year": 2026,
+      "accuracy": 81.73,
+      "notes": "Rank 2 (Blind Test Phase). Source: https://doi.org/10.1007/978-3-032-31936-4_18 (arXiv:2604.22506)"
+    },
+    {
+      "method": "OpenOCR",
+      "paper": "ICPR 2026 Competition on Low-Resolution License Plate Recognition",
+      "venue": "ICPR 2026",
+      "year": 2026,
+      "accuracy": 80.17,
+      "notes": "Rank 3 (Blind Test Phase). Source: https://doi.org/10.1007/978-3-032-31936-4_18 (arXiv:2604.22506)"
+    },
+    {
+      "method": "CAP2",
+      "paper": "ICPR 2026 Competition on Low-Resolution License Plate Recognition",
+      "venue": "ICPR 2026",
+      "year": 2026,
+      "accuracy": 80.1,
+      "notes": "Rank 4 (Blind Test Phase). Source: https://doi.org/10.1007/978-3-032-31936-4_18 (arXiv:2604.22506)"
+    },
+    {
+      "method": "UIT-MeoBeo",
+      "paper": "ICPR 2026 Competition on Low-Resolution License Plate Recognition",
+      "venue": "ICPR 2026",
+      "year": 2026,
+      "accuracy": 79.83,
+      "notes": "Rank 5 (Blind Test Phase). Source: https://doi.org/10.1007/978-3-032-31936-4_18 (arXiv:2604.22506)"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Nepal Embossed LP",
+  "country": "Nepal",
+  "size": "167 plates + 1,057 char crops",
+  "frames": "Single",
+  "access": "public",
+  "task": "Recognition",
+  "annotation": "Plate metadata CSV + 13 character classes (0-9, A, B, F)",
+  "year": 2026,
+  "source_url": "https://zenodo.org/records/22861166",
+  "notes": "Embossed plates. CC BY 4.0.",
+  "description": "Nepal's embossed license plate dataset from Bagmati Province (four-wheelers): 167 localized plate photographs covering 83 distinct registrations and 1,057 character crops (105x160 px) across 13 classes (0-9, A, B, F), with CSV metadata. Character set I-1057 used in arXiv:2311.12857.",
+  "license_type": "CC BY 4.0",
+  "paper_url": "https://arxiv.org/abs/2311.12857",
+  "bibtex": "@misc{shrestha2026nepal,\n  title={Nepal's Embossed License Plate and Character Set Dataset (Bagmati Province, Four-Wheeler)},\n  author={Shrestha, Bishal},\n  year={2026},\n  publisher={Zenodo},\n  doi={10.5281/zenodo.22861166},\n  url={https://doi.org/10.5281/zenodo.22861166}\n}",
+  "chars": 13,
+  "classes": 14
+}

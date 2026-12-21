@@ -17,7 +17,7 @@
   "access": "public",
   "task": "Detection + Recognition",
   "annotation": "Bounding box + plate text",
-  "year": 2025,
+  "year": 2027,
   "source_url": "https://github.com/...",
   "notes": "Short note (~30 chars).",
   "description": "2-3 sentence description of the dataset.",
@@ -25,7 +25,7 @@
   "resolution": "1280x720 px",
   "license_type": "CC BY 4.0",
   "paper_url": "https://arxiv.org/abs/...",
-  "bibtex": "@article{key,\n  title={...},\n  author={...},\n  year={2025}\n}"
+  "bibtex": "@article{key,\n  title={...},\n  author={...},\n  year={2027}\n}"
 }
 ```
 
@@ -70,8 +70,8 @@ Use kebab-case: `my-dataset-name.json`
     {
       "method": "Method Name",
       "paper": "Paper Title",
-      "venue": "ECCV 2025",
-      "year": 2025,
+      "venue": "ECCV 2027",
+      "year": 2027,
       "accuracy": 95.5,
       "params_m": 12.3,
       "code_url": "https://github.com/...",

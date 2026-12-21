@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { cn } from "@/lib/utils";
+import { linkifyCitation, isUrl } from "@/lib/cite";
 
 interface SotaResult {
   method: string;
@@ -26,8 +27,13 @@ interface Props {
 
 type SortCol = "accuracy" | "year" | "params_m" | "method";
 
+const selectClass =
+  "px-3 py-2 rounded-lg border border-[rgb(var(--card-border))] bg-[rgb(var(--card))] text-[rgb(var(--fg))] text-sm cursor-pointer";
+
 export default function SotaTable({ sotaData }: Props) {
   const [selectedDataset, setSelectedDataset] = useState(sotaData[0]?.dataset_id || "");
+  const [filterYear, setFilterYear] = useState("");
+  const [filterVenue, setFilterVenue] = useState("");
   const [sortCol, setSortCol] = useState<SortCol>("accuracy");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
 
@@ -36,16 +42,47 @@ export default function SotaTable({ sotaData }: Props) {
     [sotaData, selectedDataset]
   );
 
+  const allResults = useMemo(() => currentEntry?.results ?? [], [currentEntry]);
+
+  const years = useMemo(
+    () => [...new Set(allResults.map((r) => r.year))].sort((a, b) => b - a),
+    [allResults]
+  );
+
+  const venues = useMemo(
+    () => [...new Set(allResults.map((r) => r.venue))].sort((a, b) => a.localeCompare(b)),
+    [allResults]
+  );
+
+  const filtered = useMemo(
+    () =>
+      allResults.filter(
+        (r) =>
+          (!filterYear || r.year === Number(filterYear)) &&
+          (!filterVenue || r.venue === filterVenue)
+      ),
+    [allResults, filterYear, filterVenue]
+  );
+
   const sorted = useMemo(() => {
-    if (!currentEntry) return [];
-    return [...currentEntry.results].sort((a, b) => {
-      const va = a[sortCol] ?? (sortCol === "accuracy" ? 0 : "");
-      const vb = b[sortCol] ?? (sortCol === "accuracy" ? 0 : "");
+    return [...filtered].sort((a, b) => {
+      let va: string | number;
+      let vb: string | number;
+      if (sortCol === "method") {
+        va = a.method.toLowerCase();
+        vb = b.method.toLowerCase();
+      } else if (sortCol === "params_m") {
+        va = a.params_m ?? 0;
+        vb = b.params_m ?? 0;
+      } else {
+        va = a[sortCol];
+        vb = b[sortCol];
+      }
       if (va < vb) return sortDir === "asc" ? -1 : 1;
       if (va > vb) return sortDir === "asc" ? 1 : -1;
       return 0;
     });
-  }, [currentEntry, sortCol, sortDir]);
+  }, [filtered, sortCol, sortDir]);
 
   function handleSort(col: SortCol) {
     if (sortCol === col) setSortDir(sortDir === "asc" ? "desc" : "asc");
@@ -55,18 +92,24 @@ export default function SotaTable({ sotaData }: Props) {
     }
   }
 
+  function handleDatasetChange(datasetId: string) {
+    setSelectedDataset(datasetId);
+    setFilterYear("");
+    setFilterVenue("");
+  }
+
   const rankMedals = ["🥇", "🥈", "🥉"];
 
   return (
     <div>
-      {/* Dataset Selector */}
-      <div className="flex flex-wrap items-center gap-4 mb-6">
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-3 mb-6">
         <label htmlFor="sota-dataset-select" className="text-sm font-medium text-[rgb(var(--muted))]">Dataset:</label>
         <select
           id="sota-dataset-select"
           value={selectedDataset}
-          onChange={(e) => setSelectedDataset(e.target.value)}
-          className="px-3 py-2 rounded-lg border border-[rgb(var(--card-border))] bg-[rgb(var(--card))] text-[rgb(var(--fg))] text-sm"
+          onChange={(e) => handleDatasetChange(e.target.value)}
+          className={selectClass}
         >
           {sotaData.map((s) => (
             <option key={s.dataset_id} value={s.dataset_id}>
@@ -74,15 +117,44 @@ export default function SotaTable({ sotaData }: Props) {
             </option>
           ))}
         </select>
+
+        <label htmlFor="sota-year-select" className="text-sm font-medium text-[rgb(var(--muted))]">Year:</label>
+        <select
+          id="sota-year-select"
+          aria-label="Filter by year"
+          value={filterYear}
+          onChange={(e) => setFilterYear(e.target.value)}
+          className={selectClass}
+        >
+          <option value="">All Years</option>
+          {years.map((y) => (
+            <option key={y} value={String(y)}>{y}</option>
+          ))}
+        </select>
+
+        <label htmlFor="sota-venue-select" className="text-sm font-medium text-[rgb(var(--muted))]">Venue:</label>
+        <select
+          id="sota-venue-select"
+          aria-label="Filter by venue"
+          value={filterVenue}
+          onChange={(e) => setFilterVenue(e.target.value)}
+          className={selectClass}
+        >
+          <option value="">All Venues</option>
+          {venues.map((v) => (
+            <option key={v} value={v}>{v}</option>
+          ))}
+        </select>
+
         {currentEntry && (
           <span className="text-xs text-[rgb(var(--muted))]">
-            Metric: {currentEntry.metric_label} · {currentEntry.results.length} methods
+            Metric: {currentEntry.metric_label} · {filtered.length === allResults.length ? filtered.length : `${filtered.length} of ${allResults.length}`} methods
           </span>
         )}
       </div>
 
       {/* Table */}
-      {sorted.length > 0 && (
+      {sorted.length > 0 ? (
         <div className="overflow-x-auto rounded-xl border border-[rgb(var(--card-border))]">
           <table className="w-full text-sm">
             <thead>
@@ -108,8 +180,40 @@ export default function SotaTable({ sotaData }: Props) {
                 >
                   <td className="px-4 py-3 text-center">{rankMedals[i] || i + 1}</td>
                   <td className="px-4 py-3 font-medium">{r.method}</td>
-                  <td className="px-4 py-3 text-[rgb(var(--muted))] text-xs max-w-[200px] truncate" title={r.paper}>
-                    {r.paper}
+                  <td className="px-4 py-3 align-top text-[rgb(var(--muted))] text-xs max-w-[320px]">
+                    <div className="break-words" title={r.paper}>
+                      {isUrl(r.paper) ? (
+                        <a
+                          href={r.paper}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[rgb(var(--accent))] hover:underline break-all"
+                        >
+                          {r.paper}
+                        </a>
+                      ) : (
+                        r.paper
+                      )}
+                    </div>
+                    {r.notes && (
+                      <p className="mt-1 text-[11px] leading-snug text-[rgb(var(--muted))]/90 break-words">
+                        {linkifyCitation(r.notes).map((token, i) =>
+                          token.type === "link" ? (
+                            <a
+                              key={i}
+                              href={token.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[rgb(var(--accent))] hover:underline"
+                            >
+                              {token.value}
+                            </a>
+                          ) : (
+                            <span key={i}>{token.value}</span>
+                          )
+                        )}
+                      </p>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-[rgb(var(--muted))]">{r.venue}</td>
                   <td className="px-4 py-3 font-mono text-xs">{r.year}</td>
@@ -138,6 +242,10 @@ export default function SotaTable({ sotaData }: Props) {
             </tbody>
           </table>
         </div>
+      ) : (
+        <p className="rounded-xl border border-[rgb(var(--card-border))] bg-[rgb(var(--card))]/30 px-5 py-8 text-center text-sm text-[rgb(var(--muted))]">
+          No results match the selected year and venue filters.
+        </p>
       )}
 
       <p className="text-xs text-[rgb(var(--muted))] mt-4">

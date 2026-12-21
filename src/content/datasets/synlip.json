@@ -1,0 +1,15 @@
+{
+  "name": "SYNLIP",
+  "country": "Synthetic (EU/US)",
+  "size": "400 synthetic images",
+  "frames": "Single",
+  "access": "public",
+  "task": "Recognition + Character Detection + Matching",
+  "annotation": "YOLO character boxes + filename plate text",
+  "year": 2026,
+  "source_url": "https://data.mendeley.com/datasets/dfzkr3p73v/2",
+  "notes": "Synthetic GenAI images. CC BY 4.0.",
+  "description": "Synthetic license plate dataset of 400 images on Mendeley Data (v2, updated March 2026) covering image matching ('fingerprint'), plate text recognition and character detection. Annotated with YOLO character boxes and filename-encoded plate text.",
+  "license_type": "CC BY 4.0",
+  "bibtex": "@misc{brito2026synlip,\n  title={SYNLIP: Synthetic License Plate Dataset for fingerprint, recognition and character detection},\n  author={Brito, Paulo and Shah, Vaibhav and Loureiro, Cátia and Silva, António and Miranda, Beatriz and Fernandes, Duarte Manuel},\n  year={2026},\n  publisher={Mendeley Data},\n  doi={10.17632/dfzkr3p73v.2},\n  note={Version 2}\n}"
+}

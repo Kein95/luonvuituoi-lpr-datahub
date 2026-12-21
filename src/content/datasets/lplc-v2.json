@@ -1,0 +1,18 @@
+{
+  "name": "LPLCv2",
+  "country": "Brazil",
+  "size": "37,099 images (41,487 plates)",
+  "frames": "Single",
+  "access": "license",
+  "task": "Legibility Classification + Recognition",
+  "annotation": "4 legibility levels, LP box, plate text, vehicle data, camera ID, capture conditions, occlusion",
+  "year": 2026,
+  "source_url": "https://github.com/UFPR-IPASP-PR/LPLCv2-Dataset",
+  "notes": "Request-based academic access.",
+  "description": "Official LPLC extension with 37,099 images and 41,487 plates (36,414 with plate text) from traffic cameras in Brazil. Provides 4-class legibility labels, plate boxes and text, vehicle attributes, camera IDs, capture conditions and occlusion flags (IJCNN 2026).",
+  "license_type": "Academic Non-Commercial",
+  "paper_url": "https://arxiv.org/abs/2604.08741",
+  "bibtex": "@article{wojcik2026lplcv2,\n  title = {{LPLCv2}: An Expanded Dataset for Fine-Grained License Plate Legibility Classification},\n  author = {L. {Wojcik} and E. A. F. {Machoski} and E. {Nascimento Jr.} and R. {Laroca} and D. {Menotti}},\n  year = {2026},\n  journal = {International Joint Conference on Neural Networks (IJCNN)},\n  volume = {},\n  number = {},\n  pages = {1-6},\n  doi = {10.1109/IJCNN69854.2026.11729979},\n  issn = {2161-4407},\n}",
+  "chars": 36,
+  "classes": 37
+}

@@ -1,0 +1,23 @@
+{
+  "dataset_id": "ufpr-vesv",
+  "metric": "lp_level_accuracy",
+  "metric_label": "LP-level Accuracy (LPR task, mean over 10 runs, %)",
+  "results": [
+    {
+      "method": "ParSeq-Tiny",
+      "paper": "Toward Unified Fine-Grained Vehicle Classification and Automatic License Plate Recognition",
+      "venue": "Journal of the Brazilian Computer Society",
+      "year": 2026,
+      "accuracy": 98.0,
+      "notes": "Table 6, LP-level accuracy; mean over 10 runs (std 0.4). Source: https://doi.org/10.5753/jbcs.2026.5899 (arXiv:2604.05271)"
+    },
+    {
+      "method": "GP-ALPR",
+      "paper": "Toward Unified Fine-Grained Vehicle Classification and Automatic License Plate Recognition",
+      "venue": "Journal of the Brazilian Computer Society",
+      "year": 2026,
+      "accuracy": 93.8,
+      "notes": "Table 6, LP-level accuracy; mean over 10 runs (std 0.3). Source: https://doi.org/10.5753/jbcs.2026.5899 (arXiv:2604.05271)"
+    }
+  ]
+}

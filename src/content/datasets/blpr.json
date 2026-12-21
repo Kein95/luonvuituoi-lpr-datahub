@@ -1,0 +1,16 @@
+{
+  "name": "BLPR",
+  "country": "Bolivia",
+  "size": "~54K samples (BLPR-A/B/C/D)",
+  "frames": "Single",
+  "access": "license-edu",
+  "task": "Detection + Recognition",
+  "annotation": "Vehicle/LP boxes, character boxes, plate text, capture metadata",
+  "year": 2026,
+  "source_url": "https://github.com/EdwinTSalcedo/BLPR",
+  "notes": "Academic license. MICAI 2026.",
+  "description": "Bolivian license plate detection and recognition suite: BLPR-A (3,541 real street images), BLPR-B (49,392 synthetic renders), BLPR-C (520 OCR plate crops with character labels) and BLPR-D (held-out real evaluation images). Academic-research access requires a custom license agreement and a university email.",
+  "license_type": "Academic Non-Commercial (custom BLPR license; .edu/.ac email required)",
+  "paper_url": "https://doi.org/10.1007/978-3-032-44179-9_28",
+  "bibtex": "@inproceedings{AuzaBanegas2027BLPR,\n  title     = {BLPR: Robust License Plate Recognition Under Viewpoint and Illumination Variations via Confidence-Driven VLM Fallback},\n  author    = {Auza Banegas, Guillermo J. and Calvimontes Vera, Diego A. and Condori Peredo, Natalia L. and Salcedo, Edwin and Castro Sandoval, Sergio S.},\n  booktitle = {MICAI 2026},\n  series    = {Lecture Notes in Artificial Intelligence},\n  volume    = {17150},\n  pages     = {458--484},\n  publisher = {Springer},\n  year      = {2027},\n  doi       = {10.1007/978-3-032-44179-9_28}\n}"
+}

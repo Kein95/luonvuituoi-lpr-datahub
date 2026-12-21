@@ -2,6 +2,7 @@
 import Base from "@/layouts/base.astro";
 import { getCollection } from "astro:content";
 import { getFlag } from "@/lib/utils";
+import { linkifyCitation, isUrl } from "@/lib/cite";
 
 export async function getStaticPaths() {
   const datasets = await getCollection("datasets");
@@ -34,7 +35,7 @@ try {
   const sotaCollection = await getCollection("sota");
   const sotaEntry = sotaCollection.find((s) => s.data.dataset_id === entry.id);
   if (sotaEntry) {
-    sotaResults = sotaEntry.data.results.sort((a, b) => b.accuracy - a.accuracy).slice(0, 5);
+    sotaResults = [...sotaEntry.data.results].sort((a, b) => b.accuracy - a.accuracy).slice(0, 5);
   }
 } catch { /* no SOTA data yet */ }
 ---
@@ -200,10 +201,40 @@ try {
             <tbody>
               {sotaResults.map((r, i) => (
                 <tr class="border-b border-[rgb(var(--card-border))]/60">
-                  <td class="px-4 py-2 font-mono text-xs">{i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
-                  <td class="px-4 py-2 font-medium">{r.method}</td>
-                  <td class="px-4 py-2 text-[rgb(var(--muted))]">{r.venue}</td>
-                  <td class="px-4 py-2 text-right font-mono font-semibold">{r.accuracy.toFixed(1)}%</td>
+                  <td class="px-4 py-2 align-top font-mono text-xs">{i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
+                  <td class="px-4 py-2 align-top">
+                    <div class="font-medium">{r.method}</div>
+                    <div class="text-xs text-[rgb(var(--muted))] break-words" title={r.paper}>
+                      {isUrl(r.paper) ? (
+                        <a
+                          href={r.paper}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-[rgb(var(--accent))] hover:underline break-all"
+                        >{r.paper}</a>
+                      ) : (
+                        r.paper
+                      )}
+                    </div>
+                    {r.notes && (
+                      <div class="mt-1 text-[11px] leading-snug text-[rgb(var(--muted))]/90 break-words">
+                        {linkifyCitation(r.notes).map((token) =>
+                          token.type === "link" ? (
+                            <a
+                              href={token.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="text-[rgb(var(--accent))] hover:underline"
+                            >{token.value}</a>
+                          ) : (
+                            token.value
+                          )
+                        )}
+                      </div>
+                    )}
+                  </td>
+                  <td class="px-4 py-2 align-top text-[rgb(var(--muted))]">{r.venue}</td>
+                  <td class="px-4 py-2 align-top text-right font-mono font-semibold">{r.accuracy.toFixed(1)}%</td>
                 </tr>
               ))}
             </tbody>
@@ -251,18 +282,5 @@ try {
       }
     });
 
-    document.querySelectorAll(".outbound-link").forEach(function(link) {
-      link.addEventListener("click", function () {
-        try {
-          var dataset = this.getAttribute("data-dataset");
-          var type = this.getAttribute("data-type");
-          var url = this.href;
-          var clicks = JSON.parse(localStorage.getItem("lpr_clicks") || "[]");
-          clicks.push({ dataset: dataset, type: type, url: url, time: Date.now() });
-          if (clicks.length > 500) clicks.splice(0, clicks.length - 500);
-          localStorage.setItem("lpr_clicks", JSON.stringify(clicks));
-        } catch (e) { /* silent */ }
-      });
-    });
   </script>
 </Base>
