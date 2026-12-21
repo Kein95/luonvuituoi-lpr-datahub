@@ -1,0 +1,17 @@
+{
+  "name": "YOLOZEN",
+  "country": "Bangladesh",
+  "size": "1,487 raw images + 4,612 plate crops",
+  "frames": "Single",
+  "access": "public",
+  "task": "Detection + Recognition",
+  "annotation": "YOLO boxes: plate localization + 31 character/region classes",
+  "year": 2026,
+  "source_url": "https://data.mendeley.com/datasets/mfj5kk7zsh/1",
+  "notes": "Bengali two-row plates. CC BY 4.0.",
+  "description": "Bengali ALPR dataset for BRTA plates with localization and character-recognition subsets: 1,487 raw images (expanded to 3,571 augmented YOLO images) and 4,612 plate crops containing 40,094 annotated character/digit instances across 31 classes. Published on Mendeley Data (v1, December 2026).",
+  "license_type": "CC BY 4.0",
+  "bibtex": "@misc{alauddin2026yolozen,\n  title={YOLOZEN: A Dataset for Bengali Vehicle License Plate Detection and Character Recognition},\n  author={Alauddin, Faysal Bin and Alauddin, Arman Bin},\n  year={2026},\n  publisher={Mendeley Data},\n  doi={10.17632/mfj5kk7zsh.1},\n  note={Version 1}\n}",
+  "chars": 31,
+  "classes": 32
+}

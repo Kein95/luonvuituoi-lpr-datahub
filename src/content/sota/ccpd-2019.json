@@ -1,0 +1,55 @@
+{
+  "dataset_id": "ccpd-2019",
+  "metric": "recognition_rate",
+  "metric_label": "Recognition Rate (CCPD-Fair split, %)",
+  "results": [
+    {
+      "method": "CNNG",
+      "paper": "Do We Train on Test Data? The Impact of Near-Duplicates on License Plate Recognition",
+      "venue": "IJCNN 2023",
+      "year": 2023,
+      "accuracy": 86.93,
+      "notes": "Table III, CCPD-Fair protocol. Source: https://doi.org/10.1109/IJCNN54540.2023.10191584 (arXiv:2304.04653)"
+    },
+    {
+      "method": "Multi-Task",
+      "paper": "Do We Train on Test Data? The Impact of Near-Duplicates on License Plate Recognition",
+      "venue": "IJCNN 2023",
+      "year": 2023,
+      "accuracy": 81.84,
+      "notes": "Table III, CCPD-Fair protocol. Source: https://doi.org/10.1109/IJCNN54540.2023.10191584 (arXiv:2304.04653)"
+    },
+    {
+      "method": "ViTSTR-Base",
+      "paper": "Do We Train on Test Data? The Impact of Near-Duplicates on License Plate Recognition",
+      "venue": "IJCNN 2023",
+      "year": 2023,
+      "accuracy": 76.37,
+      "notes": "Table III, CCPD-Fair protocol. Source: https://doi.org/10.1109/IJCNN54540.2023.10191584 (arXiv:2304.04653)"
+    },
+    {
+      "method": "Holistic-CNN",
+      "paper": "Do We Train on Test Data? The Impact of Near-Duplicates on License Plate Recognition",
+      "venue": "IJCNN 2023",
+      "year": 2023,
+      "accuracy": 75.41,
+      "notes": "Table III, CCPD-Fair protocol. Source: https://doi.org/10.1109/IJCNN54540.2023.10191584 (arXiv:2304.04653)"
+    },
+    {
+      "method": "STAR-Net",
+      "paper": "Do We Train on Test Data? The Impact of Near-Duplicates on License Plate Recognition",
+      "venue": "IJCNN 2023",
+      "year": 2023,
+      "accuracy": 73.33,
+      "notes": "Table III, CCPD-Fair protocol. Source: https://doi.org/10.1109/IJCNN54540.2023.10191584 (arXiv:2304.04653)"
+    },
+    {
+      "method": "TRBA",
+      "paper": "Do We Train on Test Data? The Impact of Near-Duplicates on License Plate Recognition",
+      "venue": "IJCNN 2023",
+      "year": 2023,
+      "accuracy": 71.48,
+      "notes": "Table III, CCPD-Fair protocol. Source: https://doi.org/10.1109/IJCNN54540.2023.10191584 (arXiv:2304.04653)"
+    }
+  ]
+}

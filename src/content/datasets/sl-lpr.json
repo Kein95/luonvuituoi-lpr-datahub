@@ -1,0 +1,16 @@
+{
+  "name": "SL-LPR",
+  "country": "Sri Lanka",
+  "size": "2,970 detection images + 3,412 plates",
+  "frames": "Single",
+  "access": "license",
+  "task": "Detection + Recognition",
+  "annotation": "LP bounding boxes + plate text (8-character format)",
+  "year": 2026,
+  "source_url": "https://sllpr.tronicgen.com/",
+  "notes": "Request-based research access.",
+  "description": "Real-world Sri Lankan traffic dataset for LP detection and recognition in complex, non-lane-disciplined scenes. 2,970 detection images with manual bounding boxes and 3,412 plate crops labeled in a standardized 8-character format ('CAA 0923'), covering varied vehicle types and day/dusk lighting, with faces blurred (IEEE ITSC 2026).",
+  "license_type": "Academic Non-Commercial (request-based)",
+  "paper_url": "https://arxiv.org/abs/2606.27772",
+  "bibtex": "@inproceedings{pasqual2026sllpr,\n  title={An Embedded Real-Time License Plate Recognition System for Complex Traffic Scenes},\n  author={Pasqual, Anuki and Lokugeegana, Dulan and Thiriloganathan, Manimohan and Rathnayake, Nuthya and Samarasinghe, Kithsiri and Thanthrige, Udaya S. K. P. Miriya},\n  booktitle={IEEE International Conference on Intelligent Transportation Systems (ITSC)},\n  year={2026},\n  note={Accepted at ITSC 2026; arXiv:2606.27772}\n}"
+}

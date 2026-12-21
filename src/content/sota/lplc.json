@@ -1,0 +1,31 @@
+{
+  "dataset_id": "lplc",
+  "metric": "micro_f1",
+  "metric_label": "Micro-F1 (Baseline 4-class legibility, 10-fold CV, %)",
+  "results": [
+    {
+      "method": "YOLO11m-cls",
+      "paper": "LPLC: A Dataset for License Plate Legibility Classification",
+      "venue": "SIBGRAPI 2025",
+      "year": 2025,
+      "accuracy": 76.79,
+      "notes": "Table III, baseline 4-class legibility; overall micro-F1 averaged over 10 folds. Source: https://doi.org/10.1109/SIBGRAPI67909.2025.11223367 (arXiv:2508.18425)"
+    },
+    {
+      "method": "ViT b-16",
+      "paper": "LPLC: A Dataset for License Plate Legibility Classification",
+      "venue": "SIBGRAPI 2025",
+      "year": 2025,
+      "accuracy": 75.48,
+      "notes": "Table III, baseline 4-class legibility; overall micro-F1 averaged over 10 folds. Source: https://doi.org/10.1109/SIBGRAPI67909.2025.11223367 (arXiv:2508.18425)"
+    },
+    {
+      "method": "ResNet-50",
+      "paper": "LPLC: A Dataset for License Plate Legibility Classification",
+      "venue": "SIBGRAPI 2025",
+      "year": 2025,
+      "accuracy": 74.51,
+      "notes": "Table III, baseline 4-class legibility; overall micro-F1 averaged over 10 folds. Source: https://doi.org/10.1109/SIBGRAPI67909.2025.11223367 (arXiv:2508.18425)"
+    }
+  ]
+}

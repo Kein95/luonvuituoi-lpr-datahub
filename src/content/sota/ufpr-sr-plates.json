@@ -1,0 +1,47 @@
+{
+  "dataset_id": "ufpr-sr-plates",
+  "metric": "recognition_rate",
+  "metric_label": "Recognition Rate (5 super-resolved images + MVCP, all chars correct, %)",
+  "results": [
+    {
+      "method": "LCDNet",
+      "paper": "Toward Advancing License Plate Super-Resolution in Real-World Scenarios: A Dataset and Benchmark",
+      "venue": "Journal of the Brazilian Computer Society",
+      "year": 2025,
+      "accuracy": 42.3,
+      "notes": "Table 3, 5 super-resolved images + MVCP, all chars correct, both resolutions. Source: https://doi.org/10.5753/jbcs.2025.5159 (arXiv:2505.06393)"
+    },
+    {
+      "method": "PLNET",
+      "paper": "Toward Advancing License Plate Super-Resolution in Real-World Scenarios: A Dataset and Benchmark",
+      "venue": "Journal of the Brazilian Computer Society",
+      "year": 2025,
+      "accuracy": 40.9,
+      "notes": "Table 3, 5 super-resolved images + MVCP, all chars correct, both resolutions. Source: https://doi.org/10.5753/jbcs.2025.5159 (arXiv:2505.06393)"
+    },
+    {
+      "method": "Real-ESRGAN",
+      "paper": "Toward Advancing License Plate Super-Resolution in Real-World Scenarios: A Dataset and Benchmark",
+      "venue": "Journal of the Brazilian Computer Society",
+      "year": 2025,
+      "accuracy": 29.5,
+      "notes": "Table 3, 5 super-resolved images + MVCP, all chars correct, both resolutions. Source: https://doi.org/10.5753/jbcs.2025.5159 (arXiv:2505.06393)"
+    },
+    {
+      "method": "LPSRGAN",
+      "paper": "Toward Advancing License Plate Super-Resolution in Real-World Scenarios: A Dataset and Benchmark",
+      "venue": "Journal of the Brazilian Computer Society",
+      "year": 2025,
+      "accuracy": 28.8,
+      "notes": "Table 3, 5 super-resolved images + MVCP, all chars correct, both resolutions. Source: https://doi.org/10.5753/jbcs.2025.5159 (arXiv:2505.06393)"
+    },
+    {
+      "method": "SR3",
+      "paper": "Toward Advancing License Plate Super-Resolution in Real-World Scenarios: A Dataset and Benchmark",
+      "venue": "Journal of the Brazilian Computer Society",
+      "year": 2025,
+      "accuracy": 28.3,
+      "notes": "Table 3, 5 super-resolved images + MVCP, all chars correct, both resolutions. Source: https://doi.org/10.5753/jbcs.2025.5159 (arXiv:2505.06393)"
+    }
+  ]
+}

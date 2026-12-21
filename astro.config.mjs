@@ -3,7 +3,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://lpr-dataset-hub.vercel.app',
+  site: 'https://lpr-datahub.luonvuituoi.work',
   integrations: [
     react(),
     sitemap(),

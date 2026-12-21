@@ -2,14 +2,14 @@
 
 **ALL-IN-ONE gateway for License Plate Recognition research.**
 
-🌐 **Live:** [lpr-datahub.luonvuituoi.work](https://lpr-datahub.luonvuituoi.work/) · [lpr-dataset-hub.vercel.app](https://lpr-dataset-hub.vercel.app/)
+🌐 **Live:** [lpr-datahub.luonvuituoi.work](https://lpr-datahub.luonvuituoi.work/)
 
-Discover, compare, and access 16+ datasets across 10+ countries.
+Discover, compare, and access every dataset in the [live catalog](https://lpr-datahub.luonvuituoi.work/).
 Built for researchers, by researchers.
 
 ## Features
 
-- **Dataset Catalog** — Sortable, filterable table with search across 16 datasets
+- **Dataset Catalog** — Sortable, filterable table with search across all indexed datasets
 - **Dataset Detail Pages** — Per-dataset pages with metadata, BibTeX citation, and access links
 - **SOTA Leaderboard** — Published results from peer-reviewed papers *(in progress)*
 - **Dark/Light Theme** — Toggle or auto-detect

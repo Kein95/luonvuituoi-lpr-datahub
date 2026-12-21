@@ -1,0 +1,47 @@
+{
+  "dataset_id": "aolp",
+  "metric": "recognition_rate",
+  "metric_label": "Recognition Rate (intra-dataset protocol, %)",
+  "results": [
+    {
+      "method": "ViTSTR-Base",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 99.9,
+      "notes": "Table 5, intra-dataset protocol (AOLP test set, n=687). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    },
+    {
+      "method": "Multi-Task-LR",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 99.6,
+      "notes": "Table 5, intra-dataset protocol (AOLP test set, n=687). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    },
+    {
+      "method": "RARE",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 99.4,
+      "notes": "Table 5, intra-dataset protocol (AOLP test set, n=687). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    },
+    {
+      "method": "Holistic-CNN",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 99.3,
+      "notes": "Table 5, intra-dataset protocol (AOLP test set, n=687). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    },
+    {
+      "method": "R2 AM",
+      "paper": "Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation",
+      "venue": "IET Intelligent Transport Systems",
+      "year": 2025,
+      "accuracy": 99.3,
+      "notes": "Table 5, intra-dataset protocol (AOLP test set, n=687). Source: https://doi.org/10.1049/itr2.70086 (arXiv:2601.07671)"
+    }
+  ]
+}
