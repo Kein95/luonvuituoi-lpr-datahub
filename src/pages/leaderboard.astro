@@ -40,7 +40,7 @@ const sotaData = sotaCollection
         <SotaTable client:load sotaData={sotaData} />
       </section>
     ) : (
-      <div class="relative overflow-hidden rounded-2xl border border-[rgb(var(--accent))]/20 bg-gradient-to-br from-[rgb(var(--accent))]/5 via-[rgb(var(--card))] to-[rgb(var(--gradient-to))]/5 p-8 sm:p-12 text-center mb-8">
+      <div class="relative overflow-hidden rounded-2xl border border-[rgb(var(--accent))]/20 bg-linear-to-br/srgb from-[rgb(var(--accent))]/5 via-[rgb(var(--card))] to-[rgb(var(--gradient-to))]/5 p-8 sm:p-12 text-center mb-8">
         <div class="absolute inset-0 dot-pattern opacity-20 pointer-events-none"></div>
         <div class="relative">
           <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[rgb(var(--accent))]/10 mb-5">
@@ -77,7 +77,7 @@ const sotaData = sotaCollection
             <span class="font-medium">Fork & Create File</span>
           </div>
           <p class="text-sm text-[rgb(var(--muted))] ml-9">
-            Fork <a href="https://github.com/Kein95/luonvuituoi-lpr-datahub" target="_blank" rel="noopener" class="text-[rgb(var(--accent))] hover:underline">the repo</a>, create a JSON file at <code class="text-xs bg-[rgb(var(--bg-subtle))] px-1 py-0.5 rounded">src/content/sota/&#123;dataset-id&#125;.json</code>
+            Fork <a href="https://github.com/Kein95/luonvuituoi-lpr-datahub" target="_blank" rel="noopener" class="text-[rgb(var(--accent))] hover:underline">the repo</a>, create a JSON file at <code class="text-xs bg-[rgb(var(--bg-subtle))] px-1 py-0.5 rounded-sm">src/content/sota/&#123;dataset-id&#125;.json</code>
           </p>
         </div>
         <!-- Step 2 -->
@@ -97,7 +97,7 @@ const sotaData = sotaCollection
             <span class="font-medium">Submit PR</span>
           </div>
           <p class="text-sm text-[rgb(var(--muted))] ml-9">
-            Submit Pull Request to <code class="text-xs bg-[rgb(var(--bg-subtle))] px-1 py-0.5 rounded">dev</code> branch. We'll review and merge.
+            Submit Pull Request to <code class="text-xs bg-[rgb(var(--bg-subtle))] px-1 py-0.5 rounded-sm">dev</code> branch. We'll review and merge.
           </p>
         </div>
       </div>

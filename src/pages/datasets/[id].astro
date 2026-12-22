@@ -204,7 +204,7 @@ try {
                   <td class="px-4 py-2 align-top font-mono text-xs">{i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
                   <td class="px-4 py-2 align-top">
                     <div class="font-medium">{r.method}</div>
-                    <div class="text-xs text-[rgb(var(--muted))] break-words" title={r.paper}>
+                    <div class="text-xs text-[rgb(var(--muted))] wrap-break-word" title={r.paper}>
                       {isUrl(r.paper) ? (
                         <a
                           href={r.paper}
@@ -217,7 +217,7 @@ try {
                       )}
                     </div>
                     {r.notes && (
-                      <div class="mt-1 text-[11px] leading-snug text-[rgb(var(--muted))]/90 break-words">
+                      <div class="mt-1 text-[11px] leading-snug text-[rgb(var(--muted))]/90 wrap-break-word">
                         {linkifyCitation(r.notes).map((token) =>
                           token.type === "link" ? (
                             <a
