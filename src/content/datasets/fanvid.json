@@ -1,0 +1,17 @@
+{
+  "name": "FANVID",
+  "country": "3 English-speaking countries (unspecified)",
+  "size": "~1,463 clips",
+  "frames": "Multi",
+  "access": "public",
+  "task": "Face Matching + License Plate Recognition",
+  "annotation": "frame-level bounding boxes + plate text labels",
+  "year": 2025,
+  "source_url": "https://huggingface.co/datasets/kv1388/FANVID-Face_and_License_Plate_Recognition_in_Low-Resolution_Videos",
+  "notes": "Low-resolution video temporal recognition/VSR benchmark. Companion FANVIDv2 (2026, arXiv:2609.39649): 375 plate clips / 360 plate strings + 48 faces under compound degradation. License discrepancy: README says CC BY 4.0, Hugging Face metadata lists MIT (recorded as CC BY 4.0).",
+  "description": "Video benchmark of ~1,463 low-resolution clips (180x320, 20-60 FPS) covering 63 identities and 49 license plates from three English-speaking countries, with 31,096 manually verified bounding boxes and labels. Targets temporal face matching and license plate recognition where faces and plates are unrecognizable in single frames (arXiv:2506.07304).",
+  "resolution": "180x320, 20-60 FPS",
+  "license_type": "CC BY 4.0 (README; Hugging Face metadata lists MIT)",
+  "paper_url": "https://arxiv.org/abs/2506.07304",
+  "bibtex": "@misc{viswanathan2025fanvidbenchmarkfacelicense,\n  title={FANVID: A Benchmark for Face and License Plate Recognition in Low-Resolution Videos},\n  author={Viswanathan, Kavitha and Goel, Vrinda and Gholap, Shlesh and Ghosh, Devayan and Gupta, Madhav and Ganatra, Dhruvi and Potdar, Sanket and Sethi, Amit},\n  year={2025},\n  eprint={2506.07304},\n  archivePrefix={arXiv},\n  primaryClass={cs.CV},\n  url={https://arxiv.org/abs/2506.07304}\n}"
+}

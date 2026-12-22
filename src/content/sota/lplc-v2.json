@@ -1,0 +1,15 @@
+{
+  "dataset_id": "lplc-v2",
+  "metric": "micro_f1",
+  "metric_label": "Micro-F1 (LPLCv2 baseline 4-class legibility, 10-fold CV, %)",
+  "results": [
+    {
+      "method": "ResNet-50 + EMA loss",
+      "paper": "LPLCv2: An Expanded Dataset for Fine-Grained License Plate Legibility Classification",
+      "venue": "IJCNN 2026",
+      "year": 2026,
+      "accuracy": 89.8,
+      "notes": "Table IV, Baseline scenario, Overall micro-F1 across 10-fold CV splits (4 classes); final row after revised labels + more images + EMA loss (vs. 74.5 for LPLCv1 labels re-run in the same table). Abstract reports 89.5 while Table IV reports 89.8 (89.8 used). Previous LPLC v1 SOTA: 76.79 (SIBGRAPI 2025). Source: https://arxiv.org/abs/2604.08741 (IJCNN 2026, DOI: 10.1109/IJCNN69854.2026.11729979)"
+    }
+  ]
+}

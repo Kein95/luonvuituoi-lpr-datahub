@@ -1,0 +1,23 @@
+{
+  "dataset_id": "sl-lpr",
+  "metric": "recognition_rate",
+  "metric_label": "Plate-level Accuracy (SL-LPR test set, %)",
+  "results": [
+    {
+      "method": "fast-plate-ocr",
+      "paper": "An Embedded Real-Time License Plate Recognition System for Complex Traffic Scenes",
+      "venue": "IEEE ITSC 2026",
+      "year": 2026,
+      "accuracy": 90.0,
+      "notes": "Table VI, plate-level accuracy on the SL-LPR test set (comparison with other implementations). Source: https://arxiv.org/abs/2606.27772 (IEEE ITSC 2026)"
+    },
+    {
+      "method": "Ours (pruned LPCR CNN)",
+      "paper": "An Embedded Real-Time License Plate Recognition System for Complex Traffic Scenes",
+      "venue": "IEEE ITSC 2026",
+      "year": 2026,
+      "accuracy": 87.9,
+      "notes": "Table VI, plate-level accuracy on the SL-LPR test set; character-level accuracy 97.42%. Detection is a separate task: quantized LPYOLO reaches 93.6% AP@IoU0.5 and 92.2% recall on SL-LPR. Source: https://arxiv.org/abs/2606.27772 (IEEE ITSC 2026)"
+    }
+  ]
+}

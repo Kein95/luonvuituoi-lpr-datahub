@@ -1,0 +1,16 @@
+{
+  "name": "SLP34K",
+  "country": "China",
+  "size": "34,385",
+  "frames": "Single",
+  "access": "license",
+  "task": "Recognition",
+  "annotation": "manual plate text labels + attributes",
+  "year": 2025,
+  "source_url": "https://github.com/HuiGuanLab/SLP34K",
+  "notes": "Ship license plates from waterway traffic surveillance (8 cameras, 42 months). Dataset access requires an application and signed license agreement.",
+  "description": "Large ship license plate (SLP) recognition benchmark of 34,385 images captured by eight surveillance cameras at eight locations over 42 months in real-world waterway intelligent traffic surveillance, with manual text labels and attributes. AAAI 2025 (DOI 10.1609/aaai.v39i5.32569). Access requires an application and a signed SLP34K Dataset License Agreement for non-commercial research and educational use; the repository has no open-source LICENSE file.",
+  "license_type": "Custom Academic (Zhejiang Gongshang University SLP34K Dataset License Agreement; application + signed agreement required)",
+  "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/view/32569",
+  "bibtex": "@inproceedings{liu2025towards,\n  title={Towards Ship License Plate Recognition in the Wild: A Large Benchmark and Strong Baseline},\n  author={Liu, Baolong and Yang, Ruiqing and Huang, Roukai and Xu, Wenhao and Pan, Xin and Li, Chuanhuang and Wang, Bin and Wang, Xun and Dong, Jianfeng},\n  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},\n  volume={39},\n  number={5},\n  pages={5352--5360},\n  year={2025},\n  doi={10.1609/aaai.v39i5.32569}\n}"
+}

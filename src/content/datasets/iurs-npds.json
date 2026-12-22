@@ -1,0 +1,16 @@
+{
+  "name": "IURS-NPDS",
+  "country": "India",
+  "size": "19,309 images (incl. 3x augmentation)",
+  "frames": "Single",
+  "access": "public",
+  "task": "Detection",
+  "annotation": "COCO plate bounding boxes",
+  "year": 2026,
+  "source_url": "https://data.mendeley.com/datasets/sxrnr7hwtk/1",
+  "notes": "Indian Vehicle Number Plate Dataset (IURS) - NPDS, Mendeley Data v1. Each source image expanded into three augmented versions.",
+  "description": "Indian vehicle number plate detection dataset of 19,309 images (resized to 640x640) with number plates annotated in COCO format, including 3x augmentation (flips, rotations, shear, salt-and-pepper noise). Released under CC BY 4.0 on Mendeley Data (DOI 10.17632/sxrnr7hwtk.1). Companion character-level dataset: ANPRINR (DOI 10.17632/znghtgfnnf.1).",
+  "resolution": "640x640",
+  "license_type": "CC BY 4.0",
+  "bibtex": "@misc{talaviya2026iursnpds,\n  title={Indian Number Plate Dataset (IURS) - NPDS},\n  author={Talaviya, Vihar and Kathiriya, Harshil and Patel, Vraj and Patel, Kathan and Kevadiya, Parth and Trivedi, Himani},\n  year={2026},\n  publisher={Mendeley Data},\n  doi={10.17632/sxrnr7hwtk.1},\n  note={Version 1}\n}"
+}
