@@ -11,7 +11,7 @@ Built for researchers, by researchers.
 
 - **Dataset Catalog** — Sortable, filterable table with search across all indexed datasets
 - **Dataset Detail Pages** — Per-dataset pages with metadata, BibTeX citation, and access links
-- **SOTA Leaderboard** — Published results from peer-reviewed papers *(in progress)*
+- **SOTA Leaderboard** — Published results from peer-reviewed papers
 - **Dark/Light Theme** — Toggle or auto-detect
 - **Outbound Click Tracking** — Know which datasets researchers access
 - **Smooth Page Transitions** — Astro ClientRouter
