@@ -159,14 +159,14 @@ export default function SotaTable({ sotaData }: Props) {
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-[rgb(var(--card))] border-b border-[rgb(var(--card-border))]">
-                <th scope="col" className="px-4 py-3 text-left text-xs font-semibold text-[rgb(var(--muted))] w-12">#</th>
+                <th scope="col" className="px-4 py-3 text-left text-xs font-semibold text-[rgb(var(--muted-strong))] w-12">#</th>
                 <Th col="method" label="Method" sortCol={sortCol} sortDir={sortDir} onSort={handleSort} />
-                <th scope="col" className="px-4 py-3 text-left text-xs font-semibold text-[rgb(var(--muted))]">Paper</th>
-                <th scope="col" className="px-4 py-3 text-left text-xs font-semibold text-[rgb(var(--muted))]">Venue</th>
+                <th scope="col" className="px-4 py-3 text-left text-xs font-semibold text-[rgb(var(--muted-strong))]">Paper</th>
+                <th scope="col" className="px-4 py-3 text-left text-xs font-semibold text-[rgb(var(--muted-strong))]">Venue</th>
                 <Th col="year" label="Year" sortCol={sortCol} sortDir={sortDir} onSort={handleSort} />
                 <Th col="accuracy" label="Accuracy" sortCol={sortCol} sortDir={sortDir} onSort={handleSort} align="right" />
                 <Th col="params_m" label="Params (M)" sortCol={sortCol} sortDir={sortDir} onSort={handleSort} align="right" />
-                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold text-[rgb(var(--muted))]">Code</th>
+                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold text-[rgb(var(--muted-strong))]">Code</th>
               </tr>
             </thead>
             <tbody>
@@ -180,14 +180,14 @@ export default function SotaTable({ sotaData }: Props) {
                 >
                   <td className="px-4 py-3 text-center">{rankMedals[i] || i + 1}</td>
                   <td className="px-4 py-3 font-medium">{r.method}</td>
-                  <td className="px-4 py-3 align-top text-[rgb(var(--muted))] text-xs max-w-[320px]">
+                  <td className="px-4 py-3 align-top text-[rgb(var(--muted-strong))] text-xs max-w-[320px]">
                     <div className="wrap-break-word" title={r.paper}>
                       {isUrl(r.paper) ? (
                         <a
                           href={r.paper}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[rgb(var(--accent))] hover:underline break-all"
+                          className="text-[rgb(var(--accent-strong))] underline underline-offset-2 break-all"
                         >
                           {r.paper}
                         </a>
@@ -196,7 +196,7 @@ export default function SotaTable({ sotaData }: Props) {
                       )}
                     </div>
                     {r.notes && (
-                      <p className="mt-1 text-[11px] leading-snug text-[rgb(var(--muted))]/90 wrap-break-word">
+                      <p className="mt-1 text-[11px] leading-snug text-[rgb(var(--muted-strong))] wrap-break-word">
                         {linkifyCitation(r.notes).map((token, i) =>
                           token.type === "link" ? (
                             <a
@@ -204,7 +204,7 @@ export default function SotaTable({ sotaData }: Props) {
                               href={token.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[rgb(var(--accent))] hover:underline"
+                              className="text-[rgb(var(--accent-strong))] underline underline-offset-2"
                             >
                               {token.value}
                             </a>
@@ -215,12 +215,12 @@ export default function SotaTable({ sotaData }: Props) {
                       </p>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-[rgb(var(--muted))]">{r.venue}</td>
+                  <td className="px-4 py-3 text-[rgb(var(--muted-strong))]">{r.venue}</td>
                   <td className="px-4 py-3 font-mono text-xs">{r.year}</td>
                   <td className="px-4 py-3 text-right font-mono font-semibold">
                     {r.accuracy.toFixed(1)}%
                   </td>
-                  <td className="px-4 py-3 text-right font-mono text-xs text-[rgb(var(--muted))]">
+                  <td className="px-4 py-3 text-right font-mono text-xs text-[rgb(var(--muted-strong))]">
                     {r.params_m ? `${r.params_m}M` : "—"}
                   </td>
                   <td className="px-4 py-3 text-center">
@@ -229,12 +229,12 @@ export default function SotaTable({ sotaData }: Props) {
                         href={r.code_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[rgb(var(--accent))] hover:underline text-xs"
+                        className="text-[rgb(var(--accent-strong))] underline underline-offset-2 text-xs"
                       >
                         GitHub
                       </a>
                     ) : (
-                      <span className="text-[rgb(var(--muted))]">—</span>
+                      <span className="text-[rgb(var(--muted-strong))]">—</span>
                     )}
                   </td>
                 </tr>
@@ -243,14 +243,14 @@ export default function SotaTable({ sotaData }: Props) {
           </table>
         </div>
       ) : (
-        <p className="rounded-xl border border-[rgb(var(--card-border))] bg-[rgb(var(--card))]/30 px-5 py-8 text-center text-sm text-[rgb(var(--muted))]">
+        <p className="rounded-xl border border-[rgb(var(--card-border))] bg-[rgb(var(--card))]/30 px-5 py-8 text-center text-sm text-[rgb(var(--muted-strong))]">
           No results match the selected year and venue filters.
         </p>
       )}
 
       <p className="text-xs text-[rgb(var(--muted))] mt-4">
         Results sourced from published papers. Submit yours via{" "}
-        <a href="https://github.com/Kein95/luonvuituoi-lpr-datahub" target="_blank" rel="noopener" className="text-[rgb(var(--accent))] hover:underline">
+        <a href="https://github.com/Kein95/luonvuituoi-lpr-datahub" target="_blank" rel="noopener" className="text-[rgb(var(--accent-strong))] underline underline-offset-2">
           GitHub PR
         </a>.
       </p>
@@ -275,7 +275,7 @@ function Th({ col, label, sortCol, sortDir, onSort, align = "left" }: {
         onClick={() => onSort(col)}
         className={cn(
           "inline-flex items-center text-xs font-semibold uppercase tracking-wider cursor-pointer select-none transition-colors rounded-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[rgb(var(--ring))]/40",
-          isActive ? "text-[rgb(var(--accent))]" : "text-[rgb(var(--muted))] hover:text-[rgb(var(--fg))]"
+          isActive ? "text-[rgb(var(--accent-strong))]" : "text-[rgb(var(--muted-strong))] hover:text-[rgb(var(--fg))]"
         )}
       >
         {label}
