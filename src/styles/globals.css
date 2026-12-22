@@ -1,8 +1,182 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind CSS v4 only applies `hover` / `group-hover` inside `@media (hover: hover)`. Tailwind CSS v3
+   applied them on every hover-capable input event; keep v3 behaviour so touch devices render identically. */
+@custom-variant hover (&:hover);
+@custom-variant group-hover (&:is(:where(.group):hover *));
+
+@theme {
+  --color-accent: #6366f1;
+  --color-accent-light: #818cf8;
+  --color-accent-dark: #4338ca;
+
+  --color-surface: #fafafc;
+  --color-surface-dark: #09090b;
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: JetBrains Mono, monospace;
+
+  --shadow-glow: 0 0 20px -5px rgb(99 102 241 / 0.2);
+  --shadow-glow-lg: 0 0 40px -5px rgb(99 102 241 / 0.3);
+
+  /* Tailwind CSS v3 stored the `text-*` line-heights as rem lengths that children inherit unchanged; v4 stores
+     unitless ratios, which rescale inside children that only set a font size (the `text-[10px]` nav badge and the
+     `text-[11px]` table heads shrank). The v3 lengths keep the rendered layout identical. */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.5s ease-out;
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-up {
+    0% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@utility stat-card {
+  @apply relative overflow-hidden rounded-xl border border-[rgb(var(--card-border))] bg-[rgb(var(--card))] p-5 transition-all duration-300;
+  &:hover {
+    @apply border-[rgb(var(--accent))]/30;
+    box-shadow: 0 0 30px -5px rgb(var(--accent-glow) / 0.1);
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--gradient-from)),
+      rgb(var(--gradient-to))
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+@utility table-row {
+  @apply border-b border-[rgb(var(--card-border))]/60 transition-all duration-200;
+  /* v3's `divide-y` gave every row after the first a top border and removed its bottom border: the last row of a table
+     drew no line above the table frame, a lone row kept the bottom border of this utility. v4's `divide-y` works from
+     the bottom instead, so those two rules are restated here. */
+  &:not(:first-child) {
+    border-top-width: 1px;
+    border-bottom-width: 0;
+  }
+  &:hover {
+    @apply bg-[rgb(var(--accent))]/4;
+  }
+}
+
+@utility gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(
+    135deg,
+    rgb(var(--gradient-from)),
+    rgb(var(--gradient-to))
+  );
+}
+
+@utility badge {
+  @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md;
+}
+
+@utility hero-gradient-bg {
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% -20%,
+      rgb(var(--accent) / 0.12),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 50%,
+      rgb(var(--gradient-to) / 0.08),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 50% 50% at 20% 80%,
+      rgb(var(--accent) / 0.06),
+      transparent
+    );
+}
+
+@utility dot-pattern {
+  background-image: radial-gradient(
+    rgb(var(--muted) / 0.15) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+@utility card-glow {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(var(--accent) / 0.15),
+      transparent 40%,
+      transparent 60%,
+      rgb(var(--gradient-to) / 0.1)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
 
 @layer base {
+  /* Tailwind CSS v3 preflight gave buttons and `[role="button"]` a pointer cursor and reset disabled elements. */
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: default;
+  }
+
   :root {
     --bg: 250 250 252;
     --bg-subtle: 244 245 249;
@@ -41,6 +215,11 @@
     --gradient-to: 192 132 252;
   }
 
+  /* v4's universal reset zeroes the UA padding of `<option>` (`0 2px 1px`), which moves the selected text of a `<select>`. */
+  option {
+    padding: 0 2px 1px;
+  }
+
   html { scroll-behavior: smooth; }
 
   body {
@@ -49,77 +228,6 @@
   }
 
   ::selection { background: rgb(var(--accent) / 0.2); }
-}
-
-@layer components {
-  .stat-card {
-    @apply relative overflow-hidden rounded-xl border border-[rgb(var(--card-border))] bg-[rgb(var(--card))] p-5 transition-all duration-300;
-  }
-  .stat-card:hover {
-    @apply border-[rgb(var(--accent))]/30;
-    box-shadow: 0 0 30px -5px rgb(var(--accent-glow) / 0.1);
-  }
-  .stat-card::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, rgb(var(--gradient-from)), rgb(var(--gradient-to)));
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  .stat-card:hover::after { opacity: 1; }
-
-  .table-row {
-    @apply border-b border-[rgb(var(--card-border))]/60 transition-all duration-200;
-  }
-  .table-row:hover {
-    @apply bg-[rgb(var(--accent))]/[0.04];
-  }
-
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, rgb(var(--gradient-from)), rgb(var(--gradient-to)));
-  }
-
-  .badge {
-    @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md;
-  }
-
-  .hero-gradient-bg {
-    background: radial-gradient(ellipse 80% 60% at 50% -20%, rgb(var(--accent) / 0.12), transparent),
-                radial-gradient(ellipse 60% 40% at 80% 50%, rgb(var(--gradient-to) / 0.08), transparent),
-                radial-gradient(ellipse 50% 50% at 20% 80%, rgb(var(--accent) / 0.06), transparent);
-  }
-
-  .dot-pattern {
-    background-image: radial-gradient(rgb(var(--muted) / 0.15) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  .card-glow {
-    position: relative;
-    overflow: hidden;
-  }
-  .card-glow::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgb(var(--accent) / 0.15), transparent 40%, transparent 60%, rgb(var(--gradient-to) / 0.1));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  .card-glow:hover::before { opacity: 1; }
-}
-
-@layer utilities {
-  .text-balance { text-wrap: balance; }
 }
 
 /* Analytics consent banner: hidden until /consent.js marks a choice is pending. */

@@ -77,12 +77,12 @@ export default function DatasetCatalog({ datasets }: Props) {
     recordOutboundClick(dataset.name, "source", dataset.source_url);
   }
 
-  const selectClass = "px-3 py-2 rounded-lg border border-[rgb(var(--card-border))] bg-[rgb(var(--bg))] text-[rgb(var(--fg))] text-sm focus:outline-none focus:ring-2 focus:ring-[rgb(var(--ring))]/40 transition-all cursor-pointer";
+  const selectClass = "px-3 py-2 rounded-lg border border-[rgb(var(--card-border))] bg-[rgb(var(--bg))] text-[rgb(var(--fg))] text-sm focus:outline-hidden focus:ring-2 focus:ring-[rgb(var(--ring))]/40 transition-all cursor-pointer";
 
   return (
     <div>
       {/* Filters */}
-      <div className="flex flex-wrap gap-3 mb-6 p-4 rounded-xl border border-[rgb(var(--card-border))] bg-[rgb(var(--card))]/50 backdrop-blur-sm">
+      <div className="flex flex-wrap gap-3 mb-6 p-4 rounded-xl border border-[rgb(var(--card-border))] bg-[rgb(var(--card))]/50 backdrop-blur-xs">
         <div className="relative flex-1 min-w-[200px]">
           <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[rgb(var(--muted))]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
@@ -93,7 +93,7 @@ export default function DatasetCatalog({ datasets }: Props) {
             aria-label="Search datasets by name, country, or notes"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-3 py-2 rounded-lg border border-[rgb(var(--card-border))] bg-[rgb(var(--bg))] text-[rgb(var(--fg))] text-sm placeholder:text-[rgb(var(--muted))]/60 focus:outline-none focus:ring-2 focus:ring-[rgb(var(--ring))]/40 focus:border-[rgb(var(--accent))]/50 transition-all"
+            className="w-full pl-10 pr-3 py-2 rounded-lg border border-[rgb(var(--card-border))] bg-[rgb(var(--bg))] text-[rgb(var(--fg))] text-sm placeholder:text-[rgb(var(--muted))]/60 focus:outline-hidden focus:ring-2 focus:ring-[rgb(var(--ring))]/40 focus:border-[rgb(var(--accent))]/50 transition-all"
           />
         </div>
         <select value={filterCountry} onChange={(e) => setFilterCountry(e.target.value)} className={selectClass} aria-label="Filter by country">
@@ -134,7 +134,7 @@ export default function DatasetCatalog({ datasets }: Props) {
                   <button
                     type="button"
                     onClick={() => handleSort(col)}
-                    className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:justify-start uppercase tracking-widest hover:text-[rgb(var(--fg))] select-none transition-colors cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--ring))]/40"
+                    className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:justify-start uppercase tracking-widest hover:text-[rgb(var(--fg))] select-none transition-colors cursor-pointer rounded-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[rgb(var(--ring))]/40"
                   >
                     {col === "chars" ? "Chars" : col}<SortArrow col={col} />
                   </button>
@@ -172,7 +172,7 @@ export default function DatasetCatalog({ datasets }: Props) {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => handleOutboundClick(d)}
-                            className="inline-flex items-center justify-center w-5 h-5 rounded text-[rgb(var(--muted))] hover:text-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))]/10 transition-all"
+                            className="inline-flex items-center justify-center w-5 h-5 rounded-sm text-[rgb(var(--muted))] hover:text-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))]/10 transition-all"
                             title="Source Repository"
                           >
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -185,7 +185,7 @@ export default function DatasetCatalog({ datasets }: Props) {
                             href={d.paper_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center w-5 h-5 rounded text-[rgb(var(--muted))] hover:text-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))]/10 transition-all"
+                            className="inline-flex items-center justify-center w-5 h-5 rounded-sm text-[rgb(var(--muted))] hover:text-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))]/10 transition-all"
                             title="Paper"
                           >
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

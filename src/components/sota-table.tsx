@@ -181,7 +181,7 @@ export default function SotaTable({ sotaData }: Props) {
                   <td className="px-4 py-3 text-center">{rankMedals[i] || i + 1}</td>
                   <td className="px-4 py-3 font-medium">{r.method}</td>
                   <td className="px-4 py-3 align-top text-[rgb(var(--muted))] text-xs max-w-[320px]">
-                    <div className="break-words" title={r.paper}>
+                    <div className="wrap-break-word" title={r.paper}>
                       {isUrl(r.paper) ? (
                         <a
                           href={r.paper}
@@ -196,7 +196,7 @@ export default function SotaTable({ sotaData }: Props) {
                       )}
                     </div>
                     {r.notes && (
-                      <p className="mt-1 text-[11px] leading-snug text-[rgb(var(--muted))]/90 break-words">
+                      <p className="mt-1 text-[11px] leading-snug text-[rgb(var(--muted))]/90 wrap-break-word">
                         {linkifyCitation(r.notes).map((token, i) =>
                           token.type === "link" ? (
                             <a
@@ -274,7 +274,7 @@ function Th({ col, label, sortCol, sortDir, onSort, align = "left" }: {
         type="button"
         onClick={() => onSort(col)}
         className={cn(
-          "inline-flex items-center text-xs font-semibold uppercase tracking-wider cursor-pointer select-none transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--ring))]/40",
+          "inline-flex items-center text-xs font-semibold uppercase tracking-wider cursor-pointer select-none transition-colors rounded-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[rgb(var(--ring))]/40",
           isActive ? "text-[rgb(var(--accent))]" : "text-[rgb(var(--muted))] hover:text-[rgb(var(--fg))]"
         )}
       >
