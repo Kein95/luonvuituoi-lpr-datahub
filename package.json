@@ -12,13 +12,12 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.7.1",
-    "postcss": "^8.5.35",
     "typescript": "^7.1.2"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "astro": "^7.5.2",
@@ -26,7 +25,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3",
-    "tailwindcss": "^3.4.19"
+    "tailwindcss": "^4.3.5"
   },
   "overrides": {
     "css-select": "7.0.0",

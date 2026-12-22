@@ -38,7 +38,7 @@ npm run preview  # Preview built site
 
 - **Astro 6** — Static site generator with content collections
 - **React 19** — Interactive islands (search, filter, sort)
-- **Tailwind CSS 3** — Utility-first styling
+- **Tailwind CSS 4** — Utility-first styling
 - **Vercel** — Static hosting with edge CDN
 
 ## Contribute
