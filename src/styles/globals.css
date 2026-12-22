@@ -125,9 +125,9 @@
 /* Analytics consent banner: hidden until /consent.js marks a choice is pending. */
 #lpr-consent-banner { display: none; }
 html.lpr-consent-visible #lpr-consent-banner { display: block; }
-html.lpr-consent-visible body { padding-bottom: calc(11rem + env(safe-area-inset-bottom)); }
+html.lpr-consent-visible body { padding-bottom: calc(13.5rem + env(safe-area-inset-bottom)); }
 @media (min-width: 640px) {
-  html.lpr-consent-visible body { padding-bottom: 6.5rem; }
+  html.lpr-consent-visible body { padding-bottom: 9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   #lpr-consent-banner,

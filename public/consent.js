@@ -57,10 +57,12 @@
       var value = action.getAttribute("data-lpr-consent-action");
       if (value === "granted" || value === "denied") {
         var prior = readChoice();
+        var changed = !!prior && prior.choice !== value;
         writeChoice(value);
         hideBanner();
-        // First-time agreement loads GA immediately; a changed choice applies on reload.
-        if (value === "granted" && !prior) loadGA();
+        // A changed choice applies immediately via reload; first-time agreement loads GA in place.
+        if (changed) location.reload();
+        else if (value === "granted" && !prior) loadGA();
       }
       return;
     }
