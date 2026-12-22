@@ -1,5 +1,5 @@
 {
-  "name": "ICPR 2026 LR-LPR",
+  "name": "ICPR 2026 LR-LPR (LRLPR-26)",
   "country": "Brazil",
   "size": "23K tracks (~230K images)",
   "frames": "Multi",
@@ -8,8 +8,8 @@
   "annotation": "plate text",
   "year": 2026,
   "source_url": "https://icpr26lrlpr.github.io/",
-  "notes": "ICPR 2026 challenge. 2 scenarios.",
-  "description": "ICPR 2026 official challenge. 23K tracks (20K train + 3K test). Train: 10K Scenario-A (5K Brazilian + 5K Mercosur) + 10K Scenario-B (2K Brazilian + 8K Mercosur). Each track: 5 LR + 5 HR frames. Total ~230K images from real-world surveillance.",
+  "notes": "ICPR 2026 challenge; official alias LRLPR-26. 2 scenarios. Post-competition dataset: https://github.com/raysonlaroca/lrlpr-26-dataset.",
+  "description": "ICPR 2026 official challenge, also known as LRLPR-26. 23K tracks (20K train + 3K test). Train: 10K Scenario-A (5K Brazilian + 5K Mercosur) + 10K Scenario-B (2K Brazilian + 8K Mercosur). Each track: 5 LR + 5 HR frames. Total ~230K images from real-world surveillance.",
   "resolution": "LR + HR frame pairs (dimensions not published)",
   "license_type": "Non-Commercial Research (.edu required)",
   "paper_url": "https://arxiv.org/abs/2604.22506",

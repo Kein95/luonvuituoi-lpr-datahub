@@ -1,0 +1,17 @@
+{
+  "name": "VNLP",
+  "country": "Vietnam",
+  "size": "~37,300 images",
+  "frames": "Single",
+  "access": "license",
+  "task": "Detection + Recognition",
+  "annotation": "LP bounding box + plate text",
+  "year": 2023,
+  "source_url": "https://github.com/fict-labs/VNLP",
+  "notes": "One-row subset 19,086 images + two-row subset 18,211 images (6-9 characters). Access on request by email (phamtheanh@hdu.edu.vn), non-commercial research only. Introduced in MAPR 2022 (DOI 10.1109/MAPR56351.2022.9924802).",
+  "description": "Vietnamese license plate dataset of ~37,300 images (19,086 one-row + 18,211 two-row) with plate text of 6-9 characters and LP bounding-box annotations. First Vietnam entry in the hub. Access is available for non-commercial research only by request to phamtheanh@hdu.edu.vn. Published in The Visual Computer 39(3):927-941, 2023.",
+  "resolution": "variable (30<width<638, 26<height<240 px)",
+  "license_type": "Academic Non-Commercial (request-based; phamtheanh@hdu.edu.vn)",
+  "paper_url": "https://doi.org/10.1007/s00371-021-02375-0",
+  "bibtex": "@article{pham2023vnlp,\n  title={Effective deep neural networks for license plate detection and recognition},\n  author={Pham, The-Anh},\n  journal={The Visual Computer},\n  volume={39},\n  number={3},\n  pages={927--941},\n  year={2023},\n  doi={10.1007/s00371-021-02375-0}\n}"
+}

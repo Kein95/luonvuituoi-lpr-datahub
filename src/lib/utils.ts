@@ -11,7 +11,7 @@ const countryFlags: Record<string, string> = {
   "Brazil": "🇧🇷",
   "Ukraine": "🇺🇦",
   "Iran": "🇮🇷",
-  "Europe (11 countries)": "🇪🇺",
+  "Europe (20 countries)": "🇪🇺",
   "Korea": "🇰🇷",
   "Bangladesh": "🇧🇩",
   "Taiwan": "🇹🇼",
