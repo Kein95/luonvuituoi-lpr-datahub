@@ -107,7 +107,7 @@ const multiFrameCount = datasets.filter((d) => d.frames.toLowerCase().includes("
   </section>
 
   <!-- Dataset Catalog -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+  <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-20">
     <DatasetCatalog client:load datasets={datasets} />
   </section>
 </Base>
