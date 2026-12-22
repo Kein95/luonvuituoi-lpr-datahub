@@ -191,6 +191,13 @@
     --public: 16 185 129;
     --license: 245 158 11;
     --staff: 239 68 68;
+    /* Text/foreground variants for tinted surfaces (WCAG AA >= 4.5:1). */
+    --public-strong: 4 120 87;
+    --license-strong: 146 64 14;
+    --staff-strong: 185 28 28;
+    --accent-strong: 67 56 202;
+    --accent-solid: 79 70 229;
+    --muted-strong: 75 83 99;
     --ring: 99 102 241;
     --gradient-from: 99 102 241;
     --gradient-to: 168 85 247;
@@ -210,6 +217,12 @@
     --public: 52 211 153;
     --license: 251 191 36;
     --staff: 248 113 113;
+    --public-strong: 52 211 153;
+    --license-strong: 251 191 36;
+    --staff-strong: 248 113 113;
+    --accent-strong: 165 180 252;
+    --accent-solid: 67 56 202;
+    --muted-strong: 161 161 170;
     --ring: 129 140 248;
     --gradient-from: 129 140 248;
     --gradient-to: 192 132 252;

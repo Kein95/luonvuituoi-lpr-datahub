@@ -25,10 +25,10 @@ function parseSize(raw: string | undefined): number {
 }
 
 const accessStyles: Record<string, { label: string; cls: string }> = {
-  public: { label: "Public", cls: "bg-[rgb(var(--public))]/10 text-[rgb(var(--public))] border border-[rgb(var(--public))]/20" },
-  license: { label: "License", cls: "bg-[rgb(var(--license))]/10 text-[rgb(var(--license))] border border-[rgb(var(--license))]/20" },
-  "license-edu": { label: ".edu", cls: "bg-[rgb(var(--license))]/10 text-[rgb(var(--license))] border border-[rgb(var(--license))]/20" },
-  "license-staff": { label: "Staff", cls: "bg-[rgb(var(--staff))]/10 text-[rgb(var(--staff))] border border-[rgb(var(--staff))]/20" },
+  public: { label: "Public", cls: "bg-[rgb(var(--public))]/10 text-[rgb(var(--public-strong))] border border-[rgb(var(--public-strong))]/20" },
+  license: { label: "License", cls: "bg-[rgb(var(--license))]/10 text-[rgb(var(--license-strong))] border border-[rgb(var(--license-strong))]/20" },
+  "license-edu": { label: ".edu", cls: "bg-[rgb(var(--license))]/10 text-[rgb(var(--license-strong))] border border-[rgb(var(--license-strong))]/20" },
+  "license-staff": { label: "Staff", cls: "bg-[rgb(var(--staff))]/10 text-[rgb(var(--staff-strong))] border border-[rgb(var(--staff-strong))]/20" },
 };
 
 export default function DatasetCatalog({ datasets }: Props) {
@@ -69,8 +69,8 @@ export default function DatasetCatalog({ datasets }: Props) {
   }
 
   function SortArrow({ col }: { col: SortCol }) {
-    if (sortCol !== col) return <span className="ml-1 opacity-30" aria-hidden="true">↕</span>;
-    return <span className="ml-1 text-[rgb(var(--accent))]" aria-hidden="true">{sortDir === "asc" ? "↑" : "↓"}</span>;
+    if (sortCol !== col) return <span className="ml-1" aria-hidden="true">↕</span>;
+    return <span className="ml-1 text-[rgb(var(--accent-strong))]" aria-hidden="true">{sortDir === "asc" ? "↑" : "↓"}</span>;
   }
 
   function handleOutboundClick(dataset: Dataset) {
@@ -93,7 +93,7 @@ export default function DatasetCatalog({ datasets }: Props) {
             aria-label="Search datasets by name, country, or notes"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-3 py-2 rounded-lg border border-[rgb(var(--card-border))] bg-[rgb(var(--bg))] text-[rgb(var(--fg))] text-sm placeholder:text-[rgb(var(--muted))]/60 focus:outline-hidden focus:ring-2 focus:ring-[rgb(var(--ring))]/40 focus:border-[rgb(var(--accent))]/50 transition-all"
+            className="w-full pl-10 pr-3 py-2 rounded-lg border border-[rgb(var(--card-border))] bg-[rgb(var(--bg))] text-[rgb(var(--fg))] text-sm placeholder:text-[rgb(var(--muted))] focus:outline-hidden focus:ring-2 focus:ring-[rgb(var(--ring))]/40 focus:border-[rgb(var(--accent))]/50 transition-all"
           />
         </div>
         <select value={filterCountry} onChange={(e) => setFilterCountry(e.target.value)} className={selectClass} aria-label="Filter by country">
@@ -129,7 +129,7 @@ export default function DatasetCatalog({ datasets }: Props) {
                   key={col}
                   scope="col"
                   aria-sort={sortCol === col ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
-                  className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]"
+                  className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted-strong))]"
                 >
                   <button
                     type="button"
@@ -140,9 +140,9 @@ export default function DatasetCatalog({ datasets }: Props) {
                   </button>
                 </th>
               ))}
-              <th scope="col" className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]">Frames</th>
-              <th scope="col" className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]">Access</th>
-              <th scope="col" className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]">Notes</th>
+              <th scope="col" className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted-strong))]">Frames</th>
+              <th scope="col" className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted-strong))]">Access</th>
+              <th scope="col" className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted-strong))]">Notes</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[rgb(var(--card-border))]/60">
@@ -160,7 +160,7 @@ export default function DatasetCatalog({ datasets }: Props) {
                     <td className="px-5 py-4 font-medium">
                       <a
                         href={`/datasets/${d.id}`}
-                        className="text-[rgb(var(--fg))] hover:text-[rgb(var(--accent))] transition-colors font-semibold"
+                        className="text-[rgb(var(--fg))] hover:text-[rgb(var(--accent-strong))] transition-colors font-semibold"
                         data-astro-prefetch
                       >
                         {d.name}
@@ -172,7 +172,7 @@ export default function DatasetCatalog({ datasets }: Props) {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => handleOutboundClick(d)}
-                            className="inline-flex items-center justify-center w-5 h-5 rounded-sm text-[rgb(var(--muted))] hover:text-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))]/10 transition-all"
+                            className="inline-flex items-center justify-center w-5 h-5 rounded-sm text-[rgb(var(--muted))] hover:text-[rgb(var(--accent-strong))] hover:bg-[rgb(var(--accent))]/10 transition-all"
                             title="Source Repository"
                           >
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -185,7 +185,7 @@ export default function DatasetCatalog({ datasets }: Props) {
                             href={d.paper_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center w-5 h-5 rounded-sm text-[rgb(var(--muted))] hover:text-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))]/10 transition-all"
+                            className="inline-flex items-center justify-center w-5 h-5 rounded-sm text-[rgb(var(--muted))] hover:text-[rgb(var(--accent-strong))] hover:bg-[rgb(var(--accent))]/10 transition-all"
                             title="Paper"
                           >
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -203,8 +203,8 @@ export default function DatasetCatalog({ datasets }: Props) {
                       <span className={cn(
                         "badge",
                         d.frames.toLowerCase() === "multi"
-                          ? "bg-[rgb(var(--accent))]/10 text-[rgb(var(--accent))] border border-[rgb(var(--accent))]/20"
-                          : "bg-[rgb(var(--public))]/10 text-[rgb(var(--public))] border border-[rgb(var(--public))]/20"
+                          ? "bg-[rgb(var(--accent))]/10 text-[rgb(var(--accent-strong))] border border-[rgb(var(--accent-strong))]/20"
+                          : "bg-[rgb(var(--public))]/10 text-[rgb(var(--public-strong))] border border-[rgb(var(--public-strong))]/20"
                       )}>
                         {d.frames}
                       </span>
@@ -214,7 +214,7 @@ export default function DatasetCatalog({ datasets }: Props) {
                         {badge.label}
                       </span>
                     </td>
-                    <td className="px-5 py-4 text-[rgb(var(--muted))] text-xs max-w-[220px]" title={d.notes}>
+                    <td className="px-5 py-4 text-[rgb(var(--muted-strong))] text-xs max-w-[220px]" title={d.notes}>
                       {d.notes || "—"}
                     </td>
                   </tr>
