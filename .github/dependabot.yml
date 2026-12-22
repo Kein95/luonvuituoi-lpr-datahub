@@ -17,6 +17,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # tailwindcss v4 moved its PostCSS plugin to @tailwindcss/postcss, so `npm run build`
+      # fails at postcss.config.mjs until the site migrates; remove when a v4 migration is scheduled.
+      - dependency-name: tailwindcss
+        update-types:
+          - version-update:semver-major
     labels:
       - dependencies
       - javascript
