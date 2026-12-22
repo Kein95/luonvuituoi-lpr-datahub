@@ -25,6 +25,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
 
     <meta property="og:title" content={title} />
@@ -43,6 +44,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     />
 
     <title>{title}</title>
+    <!-- Consent gate: loads GA4 only after the visitor agrees (public/consent.js) -->
+    <script is:inline src="/consent.js"></script>
     <ClientRouter />
     <script is:inline>
       (function(){
@@ -50,14 +53,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         var d = t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.classList.toggle("dark", d);
       })();
-    </script>
-    <!-- Google Analytics 4 (free) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F88P9FS87Q"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-F88P9FS87Q');
     </script>
     <!-- Vercel Analytics (free) -->
     <script defer src="/_vercel/insights/script.js"></script>
@@ -180,6 +175,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           By <a href="https://github.com/Kein95" target="_blank" rel="noopener" class="text-[rgb(var(--accent))] hover:underline font-medium">Kein</a> (AIO2024)
           &middot; <a href="mailto:htkien95@gmail.com" class="hover:text-[rgb(var(--accent))] transition-colors">htkien95@gmail.com</a>
           &middot; Vibe Coding
+          &middot; <button type="button" data-lpr-consent-reopen class="hover:text-[rgb(var(--accent))] transition-colors">Privacy</button>
         </p>
         <div class="flex flex-wrap justify-center gap-2">
           <a href="https://aivietnam.edu.vn/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[rgb(var(--card-border))] text-[rgb(var(--fg))] text-xs font-medium hover:border-[rgb(var(--accent))]/50 hover:text-[rgb(var(--accent))] transition-all">
@@ -197,6 +193,39 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         </div>
       </div>
     </footer>
+
+    <!-- Analytics consent banner (revealed by /consent.js while no choice is stored) -->
+    <div
+      id="lpr-consent-banner"
+      role="region"
+      aria-label="Analytics consent"
+      class="fixed inset-x-0 bottom-0 z-[60] px-0 sm:px-4 sm:pb-4"
+    >
+      <div class="mx-auto w-full max-w-3xl rounded-t-2xl sm:rounded-2xl border border-[rgb(var(--card-border))] bg-[rgb(var(--card))] shadow-lg p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <p class="text-sm text-[rgb(var(--muted))] leading-relaxed sm:flex-1">
+            <span class="font-semibold text-[rgb(var(--fg))]">Analytics consent.</span>
+            Google Analytics loads only after you agree. If you decline, no analytics request is sent. You can change your choice anytime from the Privacy link in the footer.
+          </p>
+          <div class="flex gap-2 shrink-0">
+            <button
+              type="button"
+              data-lpr-consent-action="denied"
+              class="inline-flex items-center justify-center flex-1 sm:flex-none min-h-[44px] px-4 rounded-lg border border-[rgb(var(--card-border))] text-[rgb(var(--fg))] text-sm font-medium hover:bg-[rgb(var(--card-hover))] transition-colors"
+            >
+              Decline
+            </button>
+            <button
+              type="button"
+              data-lpr-consent-action="granted"
+              class="inline-flex items-center justify-center flex-1 sm:flex-none min-h-[44px] px-5 rounded-lg bg-[rgb(var(--accent))] text-white text-sm font-semibold hover:brightness-110 transition-all"
+            >
+              Agree
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Outbound link analytics (delegated, survives ClientRouter navigations) -->
     <script>

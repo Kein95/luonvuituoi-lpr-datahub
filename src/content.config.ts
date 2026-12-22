@@ -1,6 +1,13 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+const httpUrl = z
+  .string()
+  .url()
+  .refine((value) => /^https?:\/\//i.test(value), {
+    message: "URL must use http: or https:",
+  });
+
 const datasets = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/datasets" }),
   schema: z.object({
@@ -12,15 +19,15 @@ const datasets = defineCollection({
     task: z.string(),
     annotation: z.string(),
     year: z.number(),
-    source_url: z.string().url().nullable(),
+    source_url: httpUrl.nullable(),
     notes: z.string().optional(),
     description: z.string().optional(),
     chars: z.number().optional(),
     classes: z.number().optional(),
     resolution: z.string().optional(),
     bibtex: z.string().optional(),
-    paper_url: z.string().url().optional(),
-    code_url: z.string().url().optional(),
+    paper_url: httpUrl.optional(),
+    code_url: httpUrl.optional(),
     license_type: z.string().optional(),
     sample_images: z.array(z.string()).optional(),
   }),
@@ -40,7 +47,7 @@ const sota = defineCollection({
         year: z.number(),
         accuracy: z.number(),
         params_m: z.number().nullable().optional(),
-        code_url: z.string().url().optional(),
+        code_url: httpUrl.optional(),
         notes: z.string().optional(),
       })
     ),
