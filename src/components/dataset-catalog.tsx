@@ -129,20 +129,20 @@ export default function DatasetCatalog({ datasets }: Props) {
                   key={col}
                   scope="col"
                   aria-sort={sortCol === col ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
-                  className="px-5 py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]"
+                  className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]"
                 >
                   <button
                     type="button"
                     onClick={() => handleSort(col)}
-                    className="inline-flex items-center uppercase tracking-widest hover:text-[rgb(var(--fg))] select-none transition-colors cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--ring))]/40"
+                    className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:justify-start uppercase tracking-widest hover:text-[rgb(var(--fg))] select-none transition-colors cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--ring))]/40"
                   >
                     {col === "chars" ? "Chars" : col}<SortArrow col={col} />
                   </button>
                 </th>
               ))}
-              <th scope="col" className="px-5 py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]">Frames</th>
-              <th scope="col" className="px-5 py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]">Access</th>
-              <th scope="col" className="px-5 py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]">Notes</th>
+              <th scope="col" className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]">Frames</th>
+              <th scope="col" className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]">Access</th>
+              <th scope="col" className="px-4 py-1 sm:px-5 sm:py-3.5 text-justify text-[11px] font-semibold uppercase tracking-widest text-[rgb(var(--muted))]">Notes</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[rgb(var(--card-border))]/60">

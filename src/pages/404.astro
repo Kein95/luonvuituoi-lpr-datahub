@@ -1,0 +1,43 @@
+---
+import Base from "@/layouts/base.astro";
+---
+
+<Base title="Page not found - LPR Dataset Hub" description="The page you are looking for does not exist on the LPR Dataset Hub.">
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <div class="relative overflow-hidden rounded-2xl border border-[rgb(var(--card-border))] bg-[rgb(var(--card))] p-8 sm:p-12 text-center">
+      <div class="absolute inset-0 hero-gradient-bg opacity-60 pointer-events-none"></div>
+      <div class="relative">
+        <p class="text-6xl sm:text-7xl font-bold font-mono gradient-text tracking-tight">404</p>
+
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mt-4">Page not found</h1>
+        <p class="text-[rgb(var(--muted))] mt-2 leading-relaxed">
+          The page you are looking for does not exist or has moved.
+        </p>
+
+        <div lang="vi" class="mt-4">
+          <p class="text-lg font-semibold">Không tìm thấy trang</p>
+          <p class="text-[rgb(var(--muted))] text-sm mt-1 leading-relaxed">
+            Trang bạn tìm kiếm không tồn tại hoặc đã được di chuyển.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:justify-center gap-3 mt-8">
+          <a
+            href="/"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[rgb(var(--accent))] text-white text-sm font-semibold hover:shadow-glow hover:brightness-110 transition-all duration-300"
+            data-astro-prefetch
+          >
+            Back to Home <span lang="vi" class="opacity-80">&middot; Về trang chủ</span>
+          </a>
+          <a
+            href="/#catalog"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border border-[rgb(var(--card-border))] text-[rgb(var(--fg))] text-sm font-medium hover:border-[rgb(var(--accent))]/50 hover:text-[rgb(var(--accent))] transition-all"
+            data-astro-prefetch
+          >
+            Browse Catalog <span lang="vi" class="opacity-80">&middot; Xem danh mục</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
