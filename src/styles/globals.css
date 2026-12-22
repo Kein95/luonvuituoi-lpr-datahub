@@ -21,6 +21,18 @@
   --shadow-glow: 0 0 20px -5px rgb(99 102 241 / 0.2);
   --shadow-glow-lg: 0 0 40px -5px rgb(99 102 241 / 0.3);
 
+  /* Tailwind CSS v3 stored the `text-*` line-heights as rem lengths that children inherit unchanged; v4 stores
+     unitless ratios, which rescale inside children that only set a font size (the `text-[10px]` nav badge and the
+     `text-[11px]` table heads shrank). The v3 lengths keep the rendered layout identical. */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
   --animate-fade-in: fade-in 0.5s ease-out;
   --animate-slide-up: slide-up 0.5s ease-out;
 
@@ -72,6 +84,13 @@
 
 @utility table-row {
   @apply border-b border-[rgb(var(--card-border))]/60 transition-all duration-200;
+  /* v3's `divide-y` gave every row after the first a top border and removed its bottom border: the last row of a table
+     drew no line above the table frame, a lone row kept the bottom border of this utility. v4's `divide-y` works from
+     the bottom instead, so those two rules are restated here. */
+  &:not(:first-child) {
+    border-top-width: 1px;
+    border-bottom-width: 0;
+  }
   &:hover {
     @apply bg-[rgb(var(--accent))]/4;
   }
@@ -194,6 +213,11 @@
     --ring: 129 140 248;
     --gradient-from: 129 140 248;
     --gradient-to: 192 132 252;
+  }
+
+  /* v4's universal reset zeroes the UA padding of `<option>` (`0 2px 1px`), which moves the selected text of a `<select>`. */
+  option {
+    padding: 0 2px 1px;
   }
 
   html { scroll-behavior: smooth; }

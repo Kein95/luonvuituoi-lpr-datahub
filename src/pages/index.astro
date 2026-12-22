@@ -34,7 +34,7 @@ const multiFrameCount = datasets.filter((d) => d.frames.toLowerCase().includes("
           The Dataset Hub for
           <span class="gradient-text">License Plate Recognition</span>
         </h1>
-        <p class="text-lg sm:text-xl text-[rgb(var(--muted))] mb-10 max-w-2xl mx-auto leading-relaxed animate-slide-up" style="animation-delay: 100ms">
+        {/* sm:leading-7 keeps the 28px line-height v3 rendered from sm: up, where its sm:text-xl came after leading-relaxed. */}<p class="text-lg sm:text-xl text-[rgb(var(--muted))] mb-10 max-w-2xl mx-auto leading-relaxed sm:leading-7 animate-slide-up" style="animation-delay: 100ms">
           Discover, compare, and access {totalDatasets} datasets across {countries.size}+ countries.
           <br />Built for researchers, by researchers.
         </p>
